@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Mistral Vibe Lite",
+    "description": "Bản thay nhẹ cho provider Mistral Vibe: một route Host và một pill hạn mức dưới composer, không có trang Settings. Plugin đăng ký route `mistral-vibe`, giữ nguyên model mặc định và các Session đang dùng, đồng thời tắt row của plugin cũ để hai bản không tranh nhau cùng route. Danh sách model lấy từ cache của Vibe CLI và `/v1/models`, mỗi model thật một mục với context window và thinking level đúng — không còn danh sách hàng chục id lưu trong YAML. Credential được tự tìm (MISTRAL_API_KEY của Harness, `$VIBE_HOME/.env`, Keychain của Vibe CLI trên macOS, rồi phiên tài khoản Mistral do plugin cũ để lại). Pill hạn mức đọc `GET /v1/billing/budget` qua Host, hiện số % còn lại của Vibe và API, rê chuột để xem số tiền và ngày reset. Ảnh được hỗ trợ, kể cả ảnh trả về từ tool. Không có trang cấu hình: sửa row trong `cordis.patch.yml` hoặc dùng mặc định. Giới hạn: output mặc định 32768 token, ảnh thu về cạnh dài 1568 px / 2 MiB, các model id đã bị bỏ khỏi picker vẫn resolve qua alias. Tắt plugin thì route và pill biến mất; gỡ bundle thì row cũ được bật lại."
+  }
+}

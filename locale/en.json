@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Mistral Vibe Lite",
+    "description": "Replaces the heavy Mistral Vibe provider with one Host route and a composer allowance pill. It registers `mistral-vibe`, keeps the existing default model and Sessions, disables the old plugin row, and shows one catalogue entry per real model with correct context windows and thinking levels instead of a stored list of dozens of ids. The catalogue comes from the Vibe CLI cache plus `/v1/models`; credentials are found automatically (Harness `MISTRAL_API_KEY`, `$VIBE_HOME/.env`, the Vibe CLI macOS Keychain item, then the old plugin's Mistral account session). The pill reads `GET /v1/billing/budget` through the Host and shows the remaining Vibe and API allowances, with amounts and reset dates on hover. Images are supported, including images returned by tool calls. There is no settings page: configure the row in `cordis.patch.yml` or leave the defaults. Limits: output defaults to 32768 tokens, images are scaled to a 1568 px long edge and 2 MiB, and the model ids that were removed from the picker still resolve as aliases. Turning the plugin off removes the route and the pill; removing the bundle re-enables the old row."
+  }
+}

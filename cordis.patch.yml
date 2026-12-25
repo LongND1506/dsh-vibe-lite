@@ -1,0 +1,20 @@
+# dsh-vibe-lite — a lean replacement for the heavy dsh-mistral-vibe row.
+#
+# 1. The old bundle stays installed but its row is disabled here, so both
+#    bundles never register the same `mistral-vibe` route at once.
+# 2. This row owns the route. It has no client half and no settings page: edit
+#    the config below (or leave it empty for the defaults).
+#
+# Useful config keys (all optional):
+#   displayName, baseURL, apiKeyEnv (MISTRAL_API_KEY),
+#   accountSessionRef (MISTRAL_VIBE_OIDC_SESSION), authMode (auto|api-key|account),
+#   credentialCommand, cataloguePath, includeModels, excludeModels,
+#   maxOutputTokens (32768), imageMaxEdge (1568), imageMaxBytesKb (2048),
+#   callSource (vibe_code), userAgent, timeoutMs (600000)
+- id: llm-mistral-vibe
+  name: dsh-mistral-vibe
+  disabled: true
+- insert:
+    - id: llm-vibe-lite
+      name: dsh-vibe-lite
+      config: {}
