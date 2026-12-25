@@ -23,8 +23,14 @@ Danh sách này lấy từ cache `~/.vibe/model_catalog_cache.json` (bản mới
 
 ## Cài đặt
 
+Repo: <https://github.com/LongND1506/dsh-vibe-lite> (private).
+
 ```sh
-# từ thư mục chứa dsh-vibe-lite
+# cách 1: cài trực tiếp từ GitHub (cần quyền truy cập repo private)
+dsh plugin --profile desktop add github:LongND1506/dsh-vibe-lite
+dsh --profile desktop
+
+# cách 2: từ thư mục chứa dsh-vibe-lite
 dsh plugin --profile desktop add ./dsh-vibe-lite
 dsh --profile desktop
 ```
