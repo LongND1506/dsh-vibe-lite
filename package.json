@@ -15,7 +15,7 @@
     "url": "https://github.com/LongND1506/dsh-vibe-lite/issues"
   },
   "engines": {
-    "dsh": "^0.3.0-rc.4"
+    "dsh": ">=0.3.0-rc.4 || >=0.4.0-rc.0"
   },
   "main": "index.js",
   "icon": "icon.svg",
