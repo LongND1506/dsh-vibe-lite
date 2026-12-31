@@ -1,6 +1,6 @@
 {
   "name": "dsh-vibe-lite",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Lean Mistral/Vibe model provider for DeepSeek Harness: no settings page, one catalogue entry per model from the Vibe CLI cache, real thinking levels, credential fallbacks, and working image input.",
   "type": "module",
@@ -46,7 +46,6 @@
     },
     "client": {
       "platform": "web",
-      "immediately": true,
       "inject": [
         "@deepseek-ai/dsh-client-ui-conversation"
       ]

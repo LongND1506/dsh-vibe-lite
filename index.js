@@ -47,7 +47,7 @@ import {
 } from './lib/auth.js'
 import { QuotaCache } from './lib/quota.js'
 
-const VIBE_UA_VERSION = '3.2.3'
+const VIBE_UA_VERSION = '3.2.9'
 const CATALOGUE_TTL_MS = 5 * 60 * 1000
 const CATALOGUE_RETRY_MS = 30 * 1000
 const RETRYABLE_STATUS = new Set([401, 402, 403, 429])
@@ -368,7 +368,7 @@ class VibeAdapter {
     try { candidates = await credentialCandidates(this.ctx, this.config) } catch { candidates = [] }
     if (candidates.length === 0) {
       throw failure(
-        'Mistral Vibe: no credential found. Sign in with the Vibe CLI (its key stays in the Keychain), export MISTRAL_API_KEY, or keep the old plugin\'s Mistral account session. The plugin tries all three automatically.',
+        'Mistral Vibe: no credential found. Sign in with the Vibe CLI (OIDC or API key in Keychain), export MISTRAL_API_KEY, or keep a Mistral account session. The plugin tries all sources automatically.',
         'MISSING_CREDENTIAL',
       )
     }

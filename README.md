@@ -50,11 +50,12 @@ Không cần nhập key. Plugin thử theo thứ tự, dừng ở credential đ�
 1. `apiKey` trong row config (nếu bạn đặt).
 2. `credentialCommand` (nếu đặt) — dòng đầu của stdout là bearer.
 3. `MISTRAL_API_KEY` trong credential store của Harness (hoặc biến môi trường).
-4. `MISTRAL_API_KEY` trong `$VIBE_HOME/.env`.
-5. Keychain macOS `ai.mistral.vibe` / `MISTRAL_API_KEY` — key do Vibe CLI lưu.
-6. Phiên tài khoản Mistral mà bản cũ để lại (`MISTRAL_VIBE_OIDC_SESSION`); hết hạn thì tự refresh và ghi lại.
+4. Phiên **Vibe CLI OIDC** (`ai.mistral.vibe.oidc` / `cli-oidc:v1:tokens` trong Keychain macOS, hoặc `$VIBE_HOME/oidc_tokens.json` / `oidc_tokens.sealed.json`) — tự ưu tiên trước key cũ khi `$VIBE_HOME/auth_mechanism.json` là `oidc`, hết hạn thì tự refresh và ghi lại theo đúng schema của Vibe CLI.
+5. `MISTRAL_API_KEY` trong `$VIBE_HOME/.env`.
+6. Keychain macOS `ai.mistral.vibe` / `MISTRAL_API_KEY` — API key do Vibe CLI bản cũ lưu.
+7. Phiên tài khoản Mistral mà plugin cũ để lại (`MISTRAL_VIBE_OIDC_SESSION`); hết hạn thì tự refresh và ghi lại.
 
-`authMode: account` chỉ dùng mục 6; `authMode: api-key` bỏ mục 6; mặc định `auto` thử tất cả. Nếu một key bị 401/402/403/429, plugin thử credential kế tiếp trước khi báo lỗi, và ghi nhớ credential vừa chạy được cho các lượt sau.
+`authMode: account` chỉ dùng các phiên OIDC (mục 4 & 7); `authMode: api-key` bỏ các phiên OIDC; mặc định `auto` thử tất cả. Nếu một credential bị 401/402/403/429, plugin thử credential kế tiếp trước khi báo lỗi, và ghi nhớ credential vừa chạy được cho các lượt sau.
 
 ## Cấu hình
 
@@ -153,4 +154,4 @@ Ngày 2026-12-25, trên DSH 0.3.0-rc.4 → tự cập nhật 0.3.0-rc.5:
 
 ## English
 
-A lean replacement for `dsh-mistral-vibe`: one Host route plus a small composer allowance pill, no settings page. It registers the same `mistral-vibe` route, disables the old row, and keeps the default model and existing Sessions working. The catalogue is built from the Vibe CLI cache plus `/v1/models` — one entry per real model with correct context and thinking levels — instead of a stored `modelsJson`. Credentials are discovered like the Vibe CLI does (Harness `MISTRAL_API_KEY`, `$VIBE_HOME/.env`, the macOS Keychain item, then the old plugin's Mistral account session) and every candidate is tried before a turn fails. Images, including images returned by tools, are supported. The pill reads `/v1/billing/budget` through the Host and shows both monthly buckets; hover for amounts and reset dates, click to refresh. Default output cap is 32768 tokens; images are scaled to a 1568 px long edge and 2 MiB. Tests: `npm test` is offline; `npm run test:live` needs a Mistral credential.
+A lean replacement for `dsh-mistral-vibe`: one Host route plus a small composer allowance pill, no settings page. It registers the same `mistral-vibe` route, disables the old row, and keeps the default model and existing Sessions working. The catalogue is built from the Vibe CLI cache plus `/v1/models` — one entry per real model with correct context and thinking levels — instead of a stored `modelsJson`. Credentials are discovered like the Vibe CLI does (Harness `MISTRAL_API_KEY`, Vibe CLI OIDC session in `ai.mistral.vibe.oidc` / `$VIBE_HOME/oidc_tokens*.json`, `$VIBE_HOME/.env`, legacy `ai.mistral.vibe` Keychain item, then the old plugin's Mistral account session) and every candidate is tried before a turn fails. Images, including images returned by tools, are supported. The pill reads `/v1/billing/budget` through the Host and shows both monthly buckets; hover for amounts and reset dates, click to refresh. Default output cap is 32768 tokens; images are scaled to a 1568 px long edge and 2 MiB. Tests: `npm test` is offline; `npm run test:live` needs a Mistral credential.
